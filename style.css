@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --ink: #14171F;
+  --muted: #5B6270;
+  --faint: #8A909C;
+  --hair: #E4E2DC;
+  --paper: #FAF9F7;
+  --surface: #FFFFFF;
+  --navy: #1F3A5F;
+  --radius: 12px;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Type: set on text containers only, so icon fonts keep working */
+.stApp, .stApp p, .stApp label, .stApp li, .stApp input, .stApp textarea,
+.stApp button, .stApp [data-baseweb], .stApp h1, .stApp h2, .stApp h3, .stApp code {
+  font-family: var(--font);
+}
+[data-testid="stIconMaterial"], .material-symbols-rounded { font-family: "Material Symbols Rounded" !important; }
+
+/* Page frame */
+[data-testid="stHeader"] { background: transparent; }
+.block-container { padding-top: 2.25rem; padding-bottom: 4rem; max-width: 1240px; }
+
+/* Sidebar */
+section[data-testid="stSidebar"] { border-right: 1px solid var(--hair); }
+section[data-testid="stSidebar"] .block-container,
+section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding-top: 1.5rem; }
+.side-title { font-size: 1rem; font-weight: 600; color: var(--ink); margin: 0 0 1rem; letter-spacing: 0.01em; }
+section[data-testid="stSidebar"] label p { font-size: 0.8125rem; font-weight: 500; color: var(--ink); }
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] { color: var(--muted); font-size: 0.75rem; }
+
+/* Inputs: white fields with a hairline on the tinted sidebar */
+[data-baseweb="select"] > div,
+[data-baseweb="input"],
+[data-baseweb="base-input"],
+[data-testid="stDateInput"] [data-baseweb="input"] {
+  background: var(--surface) !important;
+  border-color: var(--hair) !important;
+  border-radius: 8px !important;
+}
+.stButton > button, .stDownloadButton > button {
+  border: 1px solid var(--hair); border-radius: 8px; background: var(--surface);
+  color: var(--ink); font-weight: 500; box-shadow: none;
+}
+.stButton > button:hover, .stDownloadButton > button:hover { border-color: var(--navy); color: var(--navy); }
+
+/* Page header */
+.page-head { margin: 0 0 1.25rem; }
+.page-head h1 {
+  font-size: 1.875rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em;
+  color: var(--ink); margin: 0; padding: 0;
+}
+.page-head p { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+
+/* Verdict panel */
+.verdict {
+  background: var(--surface); border: 1px solid var(--hair); border-radius: var(--radius);
+  padding: 1.1rem 1.25rem 1.15rem; margin-bottom: 0.9rem;
+}
+.verdict-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.65rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.8125rem; font-weight: 500;
+  color: var(--c); background: color-mix(in srgb, var(--c) 9%, white);
+  border: 1px solid color-mix(in srgb, var(--c) 22%, white);
+  border-radius: 999px; padding: 0.2rem 0.65rem 0.2rem 0.55rem;
+}
+.chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); display: block; }
+.asof { font-size: 0.8125rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+.verdict-title { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; color: var(--ink); }
+.verdict-sub { margin-top: 0.3rem; color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+
+/* KPI row */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; margin-bottom: 0.9rem; }
+.kpi { background: var(--surface); border: 1px solid var(--hair); border-radius: var(--radius); padding: 0.95rem 1.1rem 1rem; }
+.kpi-label { font-size: 0.8125rem; color: var(--muted); font-weight: 500; }
+.kpi-value {
+  font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; margin-top: 0.3rem;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.kpi-sub { margin-top: 0.25rem; font-size: 0.8125rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Chart card */
+[data-testid="stPlotlyChart"] {
+  background: var(--surface); border: 1px solid var(--hair); border-radius: var(--radius);
+  padding: 0.6rem 0.75rem 0.25rem; margin-bottom: 1rem;
+}
+
+/* Notices and expanders */
+[data-testid="stAlert"] { border: 1px solid var(--hair); border-radius: 10px; }
+[data-testid="stExpander"] details { background: var(--surface); border: 1px solid var(--hair); border-radius: 10px; }
+[data-testid="stExpander"] summary p { font-weight: 500; font-size: 0.9375rem; }
